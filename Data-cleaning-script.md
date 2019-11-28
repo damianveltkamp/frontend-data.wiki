@@ -139,7 +139,7 @@ function filterWeaponTypes(item) {
     ||    string.includes('revolver')? string = 'vuurwapens' :  ''
 
     return string
-}javascript
+}
 ```
 
 ## Landen en wapens samenvoegen en entries tellen
