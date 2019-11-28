@@ -25,6 +25,14 @@ Met deze functie kan je een bepaalde stijl met een waarde meegeven aan een html 
 .style('font-size', 17)
 ```
 
+## .on
+Met deze functie kan je events koppelen aan de html elementen, je kan bijvoorbeeld voor een mouseover instellen dat je een bepaalde functie moet aanspreken. Hieronder een voorbeeld van welke .on events ik gebruik heb gemaakt.
+```javascript
+.on('mouseover', mouseoverHandler)
+                .on('mouseleave', mouseleaveHandler)
+                .on('click', mouseclickHandler)
+```
+
 ## .classed
 Met deze functie kan je een class toevoegen of verwijderen aan de class list van een html element. Om een class te verwijderen doe je het volgende
 ```javascript
