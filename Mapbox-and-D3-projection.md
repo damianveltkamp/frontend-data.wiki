@@ -220,3 +220,88 @@ function mouseclickHandler(item) {
     }
 }
 ```
+##### Piechart opbouwen
+Aan de hand van het voorbeeld op [D3 graph gallery](https://www.d3-graph-gallery.com/graph/pie_annotation.html) heb ik mijn pie chart opgebouwd.
+```
+function constructWeaponChart(item,div) {
+    const width = 350
+    const height = 350
+    const margin = 0
+    const radius = Math.min(width, height) / 2 - margin
+
+    // Add svg to the tooltip div
+    const piechartSvg = div
+        .append('svg')
+        .attr('class', 'pie-svg')
+        .attr('width', width)
+        .attr('height', height)
+        .append('g')
+        .attr('transform', 'translate(' + width / 2 + ',' + height / 2 + ')');
+
+    const pie = d3.pie()
+        .value(function(d) {return d.value; })
+    const data_ready = pie(d3.entries(item.weaponObj))
+
+    const arcGenerator = d3.arc()
+        .innerRadius(0)
+        .outerRadius(radius)
+
+    piechartSvg
+        .selectAll('slices')
+        .data(data_ready)
+        .enter()
+        .append('path')
+        .attr('d', arcGenerator)
+        .attr('fill', function(d){
+            return d.data.key == 'unknown' ? '#FF757B' :
+            d.data.key == 'vuurwapens' ? '#499DCC' :
+            d.data.key == 'spangeschut' ? '#B33037' :
+            d.data.key == 'werpwapen' ? '#FFFC8F' : console.log('Cultural object has not been placed in a category', d.data)
+        })
+        .attr('stroke', '#fff')
+        .style('stroke-width', '2px')
+
+    piechartSvg
+        .selectAll('slices')
+        .data(data_ready)
+        .enter()
+        .append('text')
+        .text(function(d){
+            return d.data.key
+        })
+        .attr('transform', function(d) { return 'translate(' + arcGenerator.centroid(d) + ')';  })
+        .style('text-anchor', 'middle')
+        .style('font-size', 17)
+
+    return div
+}
+```
+
+##### Header, paragraaf en weapon list opbouwen
+In de constructTooltipHeader bind ik een h2 element met als text het land, voor de paragraaf doe ik hetzelfde alleen append ik dan en P element aan de div met daarin een tekst.
+
+De constructWeaponList functie append een UL en gaat voor elk wapen type een LI met daarin de wapen categorie tekst + aantal apenden in de UL.
+```
+function constructTooltipHeader(item,div) {
+    div
+        .append('h2')
+        .text(item.featureObj.country)
+    return div
+}
+
+function constructWeaponList(item,div) {
+    const entries = Object.entries(item.weaponObj)
+    const ul = div.append('ul')
+    entries.map(weapon => {
+        // TODO List bouwen met wapen type en aantal
+        ul.append('li').text(weapon[0] + ' ' + weapon[1])
+    })
+    return div
+}
+
+function constructTooltipParagraph(item,div) {
+    const output = 'Hier ziet u de wapen collectie van ' + item.featureObj.country + '.'
+    div.append('p').text(output)
+    return div
+}
+```
