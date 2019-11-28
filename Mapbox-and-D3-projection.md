@@ -31,8 +31,16 @@ const d3settings = {
 
 De d3 projection bereken ik met de getD3 functie, hieraan geef ik de mapbox kaart mee. Dit stuk code heb ik verkregen van de tutorial van [Ian Johnson](http://bl.ocks.org/enjalot/0d87f32a1ccb9a720d29ba74142ba365).
 
-### Belangrijke take-aways
-#### getBoundingClientRect
+### getBoundingClientRect
+Hiermee kan je de grote, breedte en positie ten opzichte van de viewport van de Mapbox ophalen, dit hebben we nodig zodat we de projectie breedte en hoogte kunnen gaan omrekenen.
+
+### Formule voor berekenen van de projectie
+In de formule worden 2 math functies gebruikt namelijk Math.PI en Math.pow
+#### Math.PI
+Hiermee krijg je de waarde van PI terug
+
+#### Math.pow
+Met math pow kan je herhaalbare vermenigvuldigingen van dezelfde "Basis" waarde berekenen. Denk bijvoorbeeld aan 3*3=30xC2
 
 ```
 function getD3(mapBox) {
