@@ -4,7 +4,7 @@ Met het voorbeeld van [Ian Johnson](http://bl.ocks.org/enjalot/0d87f32a1ccb9a720
 Voordat ik aan de slag kan met het initialiseren van een Mapbox kaart moet ik een api-key bemachtigen, dit doe ik door een account te registreren op hun website. 
 
 Vervolgens kan ik de map gaan initialiseren en kan ik properties eraan mee geven. In de properties geef ik aan dat de map het id map moet krijgen, in de properties geef ik dat aan door container mee te geven. Ook geef ik het focus punt, een zoom-level en een kaart stijl die ik in [Mapbox studio](https://studio.mapbox.com/) gemaakt heb.
-```
+```javascript
 mapboxgl.accessToken = 'pk.eyJ1IjoiZGFtaWFudmVsdGthbXAiLCJhIjoiY2szNGdvcTA1MG0zYzNibnlyNW1nZWZreSJ9.fUYUVFTp1_PjhZ6HkC0SDQ'
 const mapBox = new mapboxgl.Map({
     container: 'map',
@@ -15,14 +15,14 @@ const mapBox = new mapboxgl.Map({
 ```
 
 Voor mijn visualisatie is het niet nodig om de kaart te kunnen kantelen, daarom zet ik de Mapbox rotatie uit.
-```
+```javascript
 mapBox.dragRotate.disable();
 mapBox.touchZoomRotate.disableRotation();
 ```
 
 ## D3 projectie over Mapbox plaatsen
 Nu ik mijn Mapbox kaart heb ingesteld moet ik een d3 projectie over de kaart heen maken. Ik begin met het invullen van een paar settings voor mijn d3 projectie.
-```
+```javascript
 const d3settings = {
     projection: getD3(mapBox),
     path: d3.geoPath(),
@@ -51,7 +51,7 @@ en de uitkomst van deze berekening is dan 243.
 #### Gehele berekening
 Waarom deze berekening precies werkt heb ik niet kunnen achterhalen, echter weet ik wel waar het antwoord te vinden zou moeten zijn. Zoals aangegeven in de tutorial is deze berekening aan de hand van [de viewport-mercator-project](https://github.com/uber-common/viewport-mercator-project) code ontwikkeld.
 
-```
+```javascript
 function getD3(mapBox) {
     const bbox = document.body.getBoundingClientRect();
     const center = mapBox.getCenter();
@@ -76,7 +76,7 @@ Nu ik een Mapbox kaart heb en daaroverheen een D3 projectie heb geplaatst kan ik
 * Mapbox kaart
 * Data
 
-```
+```javascript
 async function init(mapBox) {
     const d3settings = {
         projection: getD3(mapBox),
@@ -91,14 +91,14 @@ async function init(mapBox) {
 ### Render
 Render wordt 1 keer aangeroepen, deze functie plaatst dus de inital "Bubbles" op de kaart.
 Om te beginnen zeg ik dat ik voor elk land in data de functie plotBubbles wil aanroepen. Deze functie heeft de svg, country en de d3 projectie nodig.
-```
+```javascript
 data.forEach(country => {
             plotBubbles(svg,country,projection)
         })
 ```
 
 In de plotBubbles functie begin ik met het toewijzen van de projectie aan path.projection, vervolgens stel ik een radius in die ik later ga gebruiken om de grote van de "Bubbles" te bepalen. In de radius geef ik aan dat er gerekend moet worden voor 10000 waardes en dat de grote moet schalen tussen 10 en 50 pixels.
-```
+```javascript
 path.projection(projection)
 var radius = d3.scaleLinear()
     .domain([0, 10000])
@@ -110,7 +110,7 @@ Vervolgens ga ik voor elk data punt in variable data een circle apenden
 Om de locatie van de "Bubble" in te stellen moet ik de cx en cy waarde aan de circle mee geven. Ook geef ik 3 mouse events mee aan de circles: mouseover, mouseleave en click. Met deze event kan ik later ervoor zorgen dat de circles van kleur veranderen wanneer er met de muis mee wordt geinteracteerd.
 
 Om bij te kunnen houden welke circle bij welk land hoort geef ik een data attribuut mee aan het html element, de waarde van dit attribuut stel ik in op de naam van het land, dit zorgt ervoor dat ik later tijdens het schrijven van mijn update functie makkelijker de circles kan updaten.
-```
+```javascript
 svg
     .selectAll('circles')
     .data([data])
@@ -130,7 +130,7 @@ svg
 
 ### Update
 Wanneer de gebruiker interacteert met de mapbox view moeten de "Bubbles" geupdate worden. Om te zien of de view aangepast is zeg ik dat op de map gekeken moet worden of er een viewreset of viewmove plaats vind. Wanneer dit het geval is roept hij de update functie aan. 
-```
+```javascript
 map.on('viewreset', function() {
     update()
 })
@@ -140,7 +140,7 @@ map.on('move', function() {
 render()
 ```
 Omdat de view van de kaart aangepast is begin ik met het opnieuw berekenen van de D3 projectie door gebruik te maken van de getD3 functie. En vervolgens koppel ik de nieuwe projection weer aan de path.projection. Nu de projectie weer klopt ga ik beginnen met het aanroepen van de updateBubles functie voor elk item in mijn variable data. Vervolgens selecteer ik elke circle en ga kijken welke circle bij het huidige geloopte datapunt hoort. Dit doe ik dus door te kijken of het data attribuut country overeenkomt met country name uit mijn data item. Wanneer hij de juiste circle tegenkomt past hij de cx en cy waarde aan zodat de circle weer goed op de projectie wordt vertoond.
-```
+```javascript
 function update() {
     data.forEach(country => {
         updateBubles(svg,country,projection)
@@ -170,7 +170,7 @@ De volgende events moeten uitgewerkt worden
 
 #### mouseoverHandler & mouseleaveHandler functie
 Met de mouseoverHandler functie geef ik aan dat de circle waar overheen wordt gehoverd een class hovered toegevoegd moet krijgen aan zijn class list, hierdoor kan ik met css de fill van de circle aanpassen. De mouseleaveHandler functie verwijdert de hovered functie uit de class list wanneer de gebruiker met zijn muis van de circle af gaat.
-``` 
+```javascript
 function mouseoverHandler() {
     d3.select(this).classed('hovered',true)
 }
@@ -195,7 +195,7 @@ Voor het zojuist aangeklikte land append ik een tooltip div, hierin ga ik een pi
   * Hierin bouw ik de piechart met d3 en append de svg aan de tooltip div
 * constructWeaponList
   * Hierin bouw ik een lijst op met alle wapen categorieën en het aantal wapens uit die bepaalde categorie
-```
+```javascript
 function mouseclickHandler(item) {
     removeTooltip()
     data.forEach((d) => {
@@ -222,7 +222,7 @@ function mouseclickHandler(item) {
 ```
 ##### Piechart opbouwen
 Aan de hand van het voorbeeld op [D3 graph gallery](https://www.d3-graph-gallery.com/graph/pie_annotation.html) heb ik mijn pie chart opgebouwd.
-```
+```javascript
 function constructWeaponChart(item,div) {
     const width = 350
     const height = 350
