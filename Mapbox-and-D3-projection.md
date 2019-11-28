@@ -159,3 +159,49 @@ function update() {
     }
 }
 ```
+
+### Mouse events
+Nu ik een werkende kaart heb met geplotte "Bubbles" waarvan de locatie aangepast wordt wanneer de gebruiker interacteert met de kaart kan ik beginnen met het schrijven van de mouse events.
+
+De volgende events moeten uitgewerkt worden
+* Mouseover
+* Mouseleave
+* Mouseclick
+
+#### mouseoverHandler & mouseleaveHandler functie
+Met de mouseoverHandler functie geef ik aan dat de circle waar overheen wordt gehoverd een class hovered toegevoegd moet krijgen aan zijn class list, hierdoor kan ik met css de fill van de circle aanpassen. De mouseleaveHandler functie verwijdert de hovered functie uit de class list wanneer de gebruiker met zijn muis van de circle af gaat.
+``` 
+function mouseoverHandler() {
+    d3.select(this).classed('hovered',true)
+}
+function mouseleaveHandler() {
+    d3.select(this).classed('hovered',false)
+}
+```
+
+#### mouseclickHandler
+```
+function mouseclickHandler(item) {
+        removeTooltip()
+        data.forEach((d) => {
+            (d.featureObj.flag == true && this.dataset.country != d.featureObj.country) ? d.featureObj.flag = false :
+                (d.featureObj.flag == true && this.dataset.country == d.country) ? d.featureObj.flag = true : ''
+        })
+        if(item.featureObj.flag == false) {
+                d3.select(this).classed('clicked',true)
+                const div = d3.select('#view-container').append('div')
+                div
+                    .attr('class', 'country-tooltip')
+                constructTooltipHeader(item,div)
+                constructTooltipParagraph(item,div)
+                constructWeaponChart(item,div)
+                constructWeaponList(item,div)
+                setTimeout(function(){ div.classed('loaded',true) }, 100);
+                item.featureObj.flag = true
+            } else {
+                d3.select(this).classed('clicked', false)
+                d3.select('.country-tooltip').remove().exit()
+                item.featureObj.flag = false
+            }
+        }
+```
