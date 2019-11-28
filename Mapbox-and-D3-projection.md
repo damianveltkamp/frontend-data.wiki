@@ -188,13 +188,13 @@ Om bij te kunnen houden welke circles geklikt zijn wanneer de view wordt geupdat
 ##### Tooltip aanmaken
 Voor het zojuist aangeklikte land append ik een tooltip div, hierin ga ik een piechart vertonen met daarin de soorten wapens die gevonden zijn in dat land. Ik gebruik 4 functies om de tooltip in elkaar te zetten
 * constructTooltipHeader
-* . Met deze functie bouw ik de h2 heading in de div op
+  * Met deze functie bouw ik de h2 heading in de div op
 * constructTooltipParagraph
-* . Hierin bouw ik de paragraaf tekst voor onder de header op
+  * Hierin bouw ik de paragraaf tekst voor onder de header op
 * constructWeaponChart
-* . Hierin bouw ik de piechart met d3 en append de svg aan de tooltip div
+  * Hierin bouw ik de piechart met d3 en append de svg aan de tooltip div
 * constructWeaponList
-* . Hierin bouw ik een lijst op met alle wapen categorieën en het aantal wapens uit die bepaalde categorie
+  * Hierin bouw ik een lijst op met alle wapen categorieën en het aantal wapens uit die bepaalde categorie
 ```
 function mouseclickHandler(item) {
     removeTooltip()
