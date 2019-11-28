@@ -13,3 +13,19 @@ Voegt een html element toe aan de dom
 ## .exit
 Deze functie gaat kijkt of er html elementen in de selectie zijn die niet een koppeling hebben met een data punt die je mee geeft in je .data functie. Over de html elementen die geen koppeling hebben zal een loop uitgevoerd worden, nu kan je ze bijvoorbeeld met de .remove functie kunnen verwijderen.
 
+## .attr
+Met deze functie kan je een atribuut en een waarde toevoegen aan een html element, je kan dus bijvoorbeeld met de .attr functie een class met als value "country-circle" mee geven.
+
+## .style
+Met deze functie kan je een bepaalde stijl met een waarde meegeven aan een html element, hier kan je dus bijvoorbeeld een fill met als waarde #000 aan een element toevoegen.
+
+## .classed
+Met deze functie kan je een class toevoegen of verwijderen aan de class list van een html element. Om een class te verwijderen doe je het volgende
+```javascript
+.classed('donkey',false)
+```
+Om een class toe te voegen doe je het volgende
+```javascript
+.classed('donkey',true)
+```
+
