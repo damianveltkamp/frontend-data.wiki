@@ -20,6 +20,7 @@ mapBox.dragRotate.disable();
 mapBox.touchZoomRotate.disableRotation();
 ```
 
+## D3 projectie over Mapbox plaatsen
 Nu ik mijn Mapbox kaart heb ingesteld moet ik een d3 projectie over de kaart heen maken. Ik begin met het invullen van een paar settings voor mijn d3 projectie.
 ```
 const d3settings = {
