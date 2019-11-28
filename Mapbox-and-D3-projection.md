@@ -87,3 +87,15 @@ async function init(mapBox) {
     renderD3(d3settings.projection,d3settings.path,d3settings.svg,mapBox,data)
 }
 ```
+
+### renderD3 functie
+In de renderD3 functie heb ik 2 functies verwerkt.
+
+#### Render
+Render wordt 1 keer aangeroepen, deze functie plaatst dus de inital "Bubbles" op de kaart.
+Om te beginnen zeg ik dat ik voor elk land in data de functie plotBubbles wil aanroepen. Deze functie heeft de svg, country en de d3 projectie nodig.
+```
+data.forEach(country => {
+            plotBubbles(svg,country,projection)
+        })
+```
