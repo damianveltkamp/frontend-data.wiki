@@ -2,5 +2,5 @@
 * [Mapbox and D3 projection](https://github.com/damian1997/frontend-data/wiki/Mapbox-and-D3-projection)
 
 ## Data patterns
-
+* [Data cleaning script](https://github.com/damian1997/frontend-data/wiki/Data-cleaning-script)
 ## Reflection
