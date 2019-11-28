@@ -7,27 +7,27 @@ Om te beginnen met het maken van een visualisatie moet ik ervoor zorgen dat ik d
 
 ## Query
 In mijn "sprql-playground" heb ik de query geschreven die ik ga gebruiken voor het ophalen van mijn data, onderstaande query haalt alle wapens op met de long/lat van het parentcountry.
-```
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX dc: <http://purl.org/dc/elements/1.1/>
-PREFIX dct: <http://purl.org/dc/terms/>
+```javascript
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX edm: <http://www.europeana.eu/schemas/edm/>
-PREFIX foaf: <http://xmlns.com/foaf/0.1/>
-PREFIX gn: <http://www.geonames.org/ontology#> 
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dct: <http://purl.org/dc/terms/>
 PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
-
-SELECT ?cho ?title ?typeLabel ?long ?lat ?landLabel WHERE {
-
-  <https://hdl.handle.net/20.500.11840/termmaster12435> skos:narrower* ?type .
-  ?type skos:prefLabel ?typeLabel .
-  ?foobar skos:exactMatch/wgs84:lat ?lat .
-  ?foobar skos:exactMatch/wgs84:long ?long .
-  ?foobar skos:exactMatch/gn:parentCountry ?land .
-  ?land gn:name ?landLabel .
-  ?cho edm:object ?type .
-  ?cho dc:title ?title .
-} LIMIT 10000
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX gn: <http://www.geonames.org/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?cho ?wapenType ?landName ?lat ?long WHERE {
+   <https://hdl.handle.net/20.500.11840/termmaster12435> skos:narrower* ?type .
+   ?cho edm:object ?type .
+   ?cho dc:type ?wapenType .
+   ?cho dct:spatial ?place .
+   ?place skos:exactMatch/gn:parentCountry ?land .
+   ?land gn:name ?landName . 
+   ?land wgs84:lat ?lat .
+   ?land wgs84:long ?long
+} limit 50000
 ```
 
 ## Data fetchen
