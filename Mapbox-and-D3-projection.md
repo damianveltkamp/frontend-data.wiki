@@ -102,29 +102,29 @@ data.forEach(country => {
 
 In de plotBubbles functie begin ik met het toewijzen van de projectie aan path.projection, vervolgens stel ik een radius in die ik later ga gebruiken om de grote van de "Bubbles" te bepalen. In de radius geef ik aan dat er gerekend moet worden voor 10000 waardes en dat de grote moet schalen tussen 10 en 50 pixels.
 ```
-function plotBubbles(svg, data, projection) {
-            path.projection(projection)
-            var radius = d3.scaleLinear()
-                .domain([0, 10000])
-                .range([10, 50]);
-
-            svg
-                .selectAll('circles')
-                .data([data])
-                .enter()
-                .append('circle')
-                .attr('class', 'country-circle')
-                .attr('data-country', (d) => {
-                    return d.featureObj.country
-                })
-                .classed('clicked', (d) => {
-                    return d.featureObj.flag == true ? true : false
-                })
-                .attr('cx', (d) => { return projection(d.featureObj.coordinates)[0] })
-                .attr('cy', (d) => { return projection(d.featureObj.coordinates)[1]; })
-                .attr('r', (d) => { return radius(d.featureObj.amount); })
-                .on('mouseover', mouseoverHandler)
-                .on('mouseleave', mouseleaveHandler)
-                .on('click', mouseclickHandler)
-        }
+path.projection(projection)
+var radius = d3.scaleLinear()
+    .domain([0, 10000])
+    .range([10, 50]);
+```
+Vervolgens ga ik voor elk data punt in variable data een circle apenden
+```
+svg
+    .selectAll('circles')
+    .data([data])
+    .enter()
+    .append('circle')
+    .attr('class', 'country-circle')
+    .attr('data-country', (d) => {
+        return d.featureObj.country
+    })
+    .classed('clicked', (d) => {
+        return d.featureObj.flag == true ? true : false
+    })
+    .attr('cx', (d) => { return projection(d.featureObj.coordinates)[0] })
+    .attr('cy', (d) => { return projection(d.featureObj.coordinates)[1]; })
+    .attr('r', (d) => { return radius(d.featureObj.amount); })
+    .on('mouseover', mouseoverHandler)
+    .on('mouseleave', mouseleaveHandler)
+    .on('click', mouseclickHandler)
 ```
