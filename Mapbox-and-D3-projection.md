@@ -13,6 +13,8 @@ const mapBox = new mapboxgl.Map({
     zoom: 1.8
 })
 ```
+
+Voor mijn visualisatie is het niet nodig om de kaart te kunnen kantelen, daarom zet ik de Mapbox rotatie uit.
 ```
 mapBox.dragRotate.disable();
 mapBox.touchZoomRotate.disableRotation();
