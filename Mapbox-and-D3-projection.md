@@ -5,11 +5,11 @@ Voordat ik aan de slag kan met het initialiseren van een Mapbox kaart moet ik ee
 
 Vervolgens kan ik de map gaan initialiseren en kan ik properties eraan mee geven. In de properties geef ik aan dat de map het id map moet krijgen, in de properties geef ik dat aan door container mee te geven. Ook geef ik het focus punt, een zoom-level en een kaart stijl mee.
 ```
-mapboxgl.accessToken = 'pk.eyJ1IjoiZW5qYWxvdCIsImEiOiJjaWhtdmxhNTIwb25zdHBsejk0NGdhODJhIn0.2-F2hS_oTZenAWc0BMf_uw'
-const map = new mapboxgl.Map({
+mapboxgl.accessToken = 'pk.eyJ1IjoiZGFtaWFudmVsdGthbXAiLCJhIjoiY2szNGdvcTA1MG0zYzNibnlyNW1nZWZreSJ9.fUYUVFTp1_PjhZ6HkC0SDQ'
+const mapBox = new mapboxgl.Map({
     container: 'map',
-    style: 'mapbox://styles/enjalot/cihmvv7kg004v91kn22zjptsc',
-    center: [-0.1,51.5119112],
-    zoom: 13.5
+    style: 'mapbox://styles/damianveltkamp/ck372eqvz19fl1ctfeghxifun',
+    center: [0,40],
+    zoom: 1.8
 })
 ```
