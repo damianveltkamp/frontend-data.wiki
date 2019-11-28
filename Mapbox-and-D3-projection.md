@@ -48,6 +48,9 @@ Met math pow kan je herhaalbare vermenigvuldigingen van dezelfde "Basis" waarde 
 ``` 
 en de uitkomst van deze berekening is dan 243.
 
+#### Gehele berekening
+Waarom deze berekening precies werkt heb ik niet kunnen achterhalen, echter weet ik wel waar het antwoord te vinden zou moeten zijn. Zoals aangegeven in de tutorial is deze berekening aan de hand van [de viewport-mercator-project](https://github.com/uber-common/viewport-mercator-project) code ontwikkeld.
+
 ```
 function getD3(mapBox) {
     const bbox = document.body.getBoundingClientRect();
