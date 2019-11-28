@@ -19,3 +19,12 @@ Voor mijn visualisatie is het niet nodig om de kaart te kunnen kantelen, daarom 
 mapBox.dragRotate.disable();
 mapBox.touchZoomRotate.disableRotation();
 ```
+
+Nu ik mijn Mapbox kaart heb ingesteld moet ik een d3 projectie over de kaart heen maken. Ik begin met het invullen van een paar settings voor mijn d3 projectie.
+```
+const d3settings = {
+        projection: getD3(mapBox),
+        path: d3.geoPath(),
+        svg: d3.select(mapBox.getCanvasContainer()).append('svg')
+    }
+```
