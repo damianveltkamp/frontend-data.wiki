@@ -184,6 +184,17 @@ Nu moet ik gaan fixen dat er een tooltip vertoond wordt wanneer er op een circle
 
 ##### flagen van circles die geklikt zijn
 Om bij te kunnen houden welke circles geklikt zijn wanneer de view wordt geupdate heb ik aan mijn data een property flag mee gegeven. Wanneer een gebruiker op een circle klikt wordt voor dat land de flag property op true gezet. Bij het uitvoeren van de mouselickHandler ga ik dus eerst kijken of er een item geflagd is en of dat item overeenkomt met het zojuist aangeklikte land, wanneer dit niet het geval is wordt er voor die items de property flag op false gezet. Wanneer hij een item tegenkomt waarvan de flag op true staat en het zojuist aangeklikte land hetzelfde land is blijft de flag op true staan.
+
+##### Tooltip aanmaken
+Voor het zojuist aangeklikte land append ik een tooltip div, hierin ga ik een piechart vertonen met daarin de soorten wapens die gevonden zijn in dat land. Ik gebruik 4 functies om de tooltip in elkaar te zetten
+* constructTooltipHeader
+* . Met deze functie bouw ik de h2 heading in de div op
+* constructTooltipParagraph
+* . Hierin bouw ik de paragraaf tekst voor onder de header op
+* constructWeaponChart
+* . Hierin bouw ik de piechart met d3 en append de svg aan de tooltip div
+* constructWeaponList
+* . Hierin bouw ik een lijst op met alle wapen categorieën en het aantal wapens uit die bepaalde categorie
 ```
 function mouseclickHandler(item) {
     removeTooltip()
