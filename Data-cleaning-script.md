@@ -83,32 +83,45 @@ function pushFeatures(item) {
 ```
 
 ## Landen samenvoegen en entries tellen
-Wat ik nu nog moest doen is de landen in een set toevoegen, dit doe ik omdat ik elk land 1x in mijn array wil hebben. Voor elk land maak ik een object aan en ga ik vervolgens loopen over de opgehaalde data.features. In deze loop kijk ik of het huidige geloopte data.feature overeenkomt met het land uit de array, wanneer dit het geval is wordt er +1 gedaan om de amount en kan ik dus bij gaan houden hoe vaak een land voorkomt.
+Wat ik nu nog moest doen is de landen in een set toevoegen, dit doe ik omdat ik elk land 1x in mijn array wil hebben. Voor elk land maak ik een wapen en feature object aan en ga ik vervolgens loopen door de unieke landen array. In deze loop ga ik vervolgens over mijn opgehaalde data heen loopen en ga ik in die loop kijken of het land overeenkomt met het land die ik behandel uit de unieke landen array. Wanneer dit het geval is check ik of in mijn aangemaakte featureObj het land al voor komt, wanneer dit niet het geval is geeft hij het land, coordinaten, flag en een amount mee aan het object. Als ik wel in het featureObj dat land tegenkom telt hij bij amount 1 op. Hetzelfde trucje doe ik voor het weaponObj.
 
-Wanneer ik de data verwerkt heb push ik het vervolgens in een array en return ik die zodat ik deze in mijn export kan gaan gebruiken als return waarde.
+In deze loop ga ik checken of het land uit de data overeenkomt met het huidige geloopte land uit de set. Wanneer dit het geval is ga ik kijken of ik voor dat land al een wapen object heb aangemaakt voor het wapentype die ik nu in de loop behandel. Als dit het geval is tel ik bij de amount 1 op. Het zelfde doe ik voor het feature object.
+
 ```javascript
-function processData(data) {
-    const everyCountry = [...new Set(data.features.map(feature =>
-        feature.properties.country
-    ))]
-    const featureArray = []
-    everyCountry.forEach(land => {
-        let newObj = new Object()
-        data.features.filter(data => {
-            if(data.properties.country === land) {
-                if(newObj.country) {
-                    newObj.amount += 1
-                } else {
-                    newObj.country = data.properties.country
-                    newObj.amount = 1
-                    newObj.coordinates = data.geometry.coordinates
+.then(() => {
+        const everyCountry = [...new Set(geoJson.features.map(feature =>
+            feature.properties.country
+        ))]
+        const featureArray = []
+        everyCountry.map(country => {
+            // Create new new objects for feature and weapons
+            let weaponObj = new Object()
+            let featureObj = new Object()
+
+            geoJson.features.map(data => {
+                if(data.properties.country === country) {
+                    // TODO shorthand schrijven
+                    if (weaponObj[data.properties.weapontype] != null) {
+                        weaponObj[data.properties.weapontype] += 1
+                    } else {
+                        weaponObj[data.properties.weapontype] = 1
+                    }
+
+                    if(featureObj.country) {
+                        featureObj.amount += 1
+                    } else {
+                        featureObj.country = data.properties.country
+                        featureObj.amount = 1
+                        featureObj.coordinates = data.geometry.coordinates
+                        featureObj.flag = false
+                    }
                 }
-            }
+            })
+            featureArray.push(bundledObj = {
+                featureObj: featureObj,
+                weaponObj: weaponObj
+            })
         })
-        featureArray.push(newObj = {
-            featureObj: newObj,
-        })
+        writeData(featureArray)
     })
-    return featureArray
-}
 ```
