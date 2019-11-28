@@ -82,6 +82,65 @@ function pushFeatures(item) {
 }
 ```
 
+## Wapen categorieën opbouwen
+In deze functie check ik voor elk opgehaalde data entry of de weapontype string een bepaald stukje tekst heeft, en aan de hand van dat stukje tekst in de string schrijf ik de weapontype string om naar een wapen categorie die ik als overkoepelende categorie heb verzonnen.
+```
+function filterWeaponTypes(item) {
+    let string = item.wapenType.value.toLowerCase().trim()
+
+    string.includes('bundel')
+    || string.includes('model')
+    || string.includes('werktuig')
+    || string.includes('slinger')
+    || string.includes('kostuum')
+    || string.includes('vlechtwerk')
+    || string.includes('landbouwgereedschap')
+    || string.includes('kostuumset bruidegom')
+    || string.includes('speelgoed')
+    || string.includes('tempelattribuut')
+    || string.includes('koker') ? string = 'unknown' : ''
+
+    string.includes('pijl')
+    || string.includes('katapult')
+    || string.includes('boog') ? string = 'spangeschut' : ''
+
+    string.includes('knots')
+    ||    string.includes('schild')
+    ||    string.includes('steen')
+    ||    string.includes('degen')
+    ||    string.includes('stok')
+    ||    string.includes('staf')
+    ||    string.includes('dolk')
+    ||    string.includes('kris')
+    ||    string.includes('drietand')
+    ||    string.includes('bijl')
+    ||    string.includes('knuppel')
+    ||    string.includes('schede')
+    ||    string.includes('mes')
+    ||    string.includes('zijtand')
+    ||    string.includes('zwaard')
+    ||    string.includes('ploertendoder') ? string = 'handwapens' : ''
+
+    string.includes('speer')
+    ||    string.includes('harpoen')
+    ||    string.includes('werp')
+    ||    string.includes('lans')
+    ||    string.includes('assegaai')
+    ||    string.includes('lasso')
+    ||    string.includes('bola') ? string = 'werpwapen' : ''
+
+    string.includes('geweer')
+    ||    string.includes('donderbus')
+    ||    string.includes('pistool')
+    ||    string.includes('draaibas')
+    ||    string.includes('kanon')
+    ||    string.includes('wapen')
+    ||    string.includes('revolver')? string = 'vuurwapens' :  ''
+
+    return string
+}javascript
+```
+
 ## Landen en wapens samenvoegen en entries tellen
 Wat ik nu nog moest doen is de landen in een set toevoegen, dit doe ik omdat ik elk land 1x in mijn array wil hebben. Voor elk land maak ik een wapen en feature object aan en ga ik vervolgens loopen door de unieke landen array. In deze loop ga ik vervolgens over mijn opgehaalde data heen loopen en ga ik in die loop kijken of het land overeenkomt met het land die ik behandel uit de unieke landen array. Wanneer dit het geval is check ik of in mijn aangemaakte featureObj het land al voor komt, wanneer dit niet het geval is geeft hij het land, coordinaten, flag en een amount mee aan het object. Als ik wel in het featureObj dat land tegenkom telt hij bij amount 1 op. Hetzelfde trucje doe ik voor het weaponObj.
 
