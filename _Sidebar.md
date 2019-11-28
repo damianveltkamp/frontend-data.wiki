@@ -4,4 +4,3 @@
 
 ## Data patterns
 * [Data cleaning script](https://github.com/damian1997/frontend-data/wiki/Data-cleaning-script)
-## Reflection
