@@ -108,6 +108,11 @@ var radius = d3.scaleLinear()
     .range([10, 50]);
 ```
 Vervolgens ga ik voor elk data punt in variable data een circle apenden
+
+#### Belangrijke takeaways
+Om de locatie van de "Bubble" in te stellen moet ik de cx en cy waarde aan de circle mee geven. Ook geef ik 3 mouse events mee aan de circles: mouseover, mouseleave en click. Met deze event kan ik later ervoor zorgen dat de circles van kleur veranderen wanneer er met de muis mee wordt geinteracteerd.
+
+Om bij te kunnen houden welke circle bij welk land hoort geef ik een data attribuut mee aan het html element, de waarde van dit attribuut stel ik in op de naam van het land, dit zorgt ervoor dat ik later tijdens het schrijven van mijn update functie makkelijker de circles kan updaten.
 ```
 svg
     .selectAll('circles')
@@ -117,9 +122,6 @@ svg
     .attr('class', 'country-circle')
     .attr('data-country', (d) => {
         return d.featureObj.country
-    })
-    .classed('clicked', (d) => {
-        return d.featureObj.flag == true ? true : false
     })
     .attr('cx', (d) => { return projection(d.featureObj.coordinates)[0] })
     .attr('cy', (d) => { return projection(d.featureObj.coordinates)[1]; })
