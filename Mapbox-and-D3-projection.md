@@ -67,3 +67,23 @@ function getD3(mapBox) {
     return d3projection;
 }
 ```
+
+## Plotten van data op de D3 projectie
+Nu ik een Mapbox kaart heb en daaroverheen een D3 projectie heb geplaatst kan ik aan de slag gaan met het plotten van mijn "Bubbles" op de kaart. In het volgende stuk code haal ik mijn data op en roep ik de renderD3 functie aan. Aan deze functie geef ik de volgende waardes mee
+* d3 Projection
+* d3 Path
+* d3 Svg
+* Mapbox kaart
+* Data
+
+```
+async function init(mapBox) {
+    const d3settings = {
+        projection: getD3(mapBox),
+        path: d3.geoPath(),
+        svg: d3.select(mapBox.getCanvasContainer()).append('svg')
+    }
+    const data = await getFeatures('/data/output/geoJsonData_0.json')
+    renderD3(d3settings.projection,d3settings.path,d3settings.svg,mapBox,data)
+}
+```
