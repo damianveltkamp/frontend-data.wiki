@@ -23,8 +23,30 @@ mapBox.touchZoomRotate.disableRotation();
 Nu ik mijn Mapbox kaart heb ingesteld moet ik een d3 projectie over de kaart heen maken. Ik begin met het invullen van een paar settings voor mijn d3 projectie.
 ```
 const d3settings = {
-        projection: getD3(mapBox),
-        path: d3.geoPath(),
-        svg: d3.select(mapBox.getCanvasContainer()).append('svg')
-    }
+    projection: getD3(mapBox),
+    path: d3.geoPath(),
+    svg: d3.select(mapBox.getCanvasContainer()).append('svg')
+}
+```
+
+De d3 projection bereken ik met de getD3 functie, hieraan geef ik de mapbox kaart mee. Dit stuk code heb ik verkregen van de tutorial van [Ian Johnson](http://bl.ocks.org/enjalot/0d87f32a1ccb9a720d29ba74142ba365).
+
+### Belangrijke take-aways
+#### getBoundingClientRect
+
+```
+function getD3(mapBox) {
+    const bbox = document.body.getBoundingClientRect();
+    const center = mapBox.getCenter();
+    const zoom = mapBox.getZoom();
+
+    // 512 is hardcoded tile size, might need to be 256 or changed to suit your map config
+    const scale = (512) * 0.5 / Math.PI * Math.pow(2, zoom);
+
+    const d3projection = d3.geoMercator()
+        .center([center.lng, center.lat])
+        .translate([bbox.width/2, bbox.height/2])
+        .scale(scale);
+    return d3projection;
+}
 ```
