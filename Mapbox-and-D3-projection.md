@@ -36,6 +36,7 @@ Hiermee kan je de grote, breedte en positie ten opzichte van de viewport van de 
 
 ### Formule voor berekenen van de projectie
 In de formule worden 2 math functies gebruikt namelijk Math.PI en Math.pow
+
 #### Math.PI
 Hiermee krijg je de waarde van PI terug
 
@@ -44,7 +45,7 @@ Met math pow kan je herhaalbare vermenigvuldigingen van dezelfde "Basis" waarde 
 ```
  3*3*3*3 = 3⁴
 ``` 
-en de uitkomst van deze berekening is dan 243. 
+en de uitkomst van deze berekening is dan 243.
 
 ```
 function getD3(mapBox) {
