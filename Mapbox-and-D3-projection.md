@@ -281,7 +281,7 @@ function constructWeaponChart(item,div) {
 In de constructTooltipHeader bind ik een h2 element met als text het land, voor de paragraaf doe ik hetzelfde alleen append ik dan en P element aan de div met daarin een tekst.
 
 De constructWeaponList functie append een UL en gaat voor elk wapen type een LI met daarin de wapen categorie tekst + aantal apenden in de UL.
-```
+```javascript
 function constructTooltipHeader(item,div) {
     div
         .append('h2')
