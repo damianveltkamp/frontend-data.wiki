@@ -32,7 +32,7 @@ SELECT ?cho ?wapenType ?landName ?lat ?long WHERE {
 
 ## Data fetchen
 Doormiddel van de query en de url naar de api kan ik de data gaan ophalen. Deze data ga ik vervolgens verwerken in de processData functie.
-```
+```javascript
 fetchdata(settings.apiUrl, settings.query)
 .then(data => processData(data))
 
@@ -47,7 +47,7 @@ async function fetchdata(apiUrl, query) {
 Als eerst begin ik met het opbouwen van een feature object, hierin geef ik de long/lat value aan mee. Ook geef ik een propertie country mee, dit zodat ik later kan kijken hoevaak een land voorkomt.
 
 Vervolgens push ik de feature objects in een array, en vervolgens schrijf ik deze array weg naar een file in mijn data output folder. Dit doe ik zodat ik niet elke keer de api hoef aan te spreken, je kan dan bijvoorbeeld zeggen dat je met een cron om het uur of aan het begin van een dag de data wilt ophalen en de file wilt overschrijven.
-```
+```javascript
 function processData(data) {
     data.results.bindings
         .map(convertToFeatureObject)
@@ -86,7 +86,7 @@ function pushFeatures(item) {
 Wat ik nu nog moest doen is de landen in een set toevoegen, dit doe ik omdat ik elk land 1x in mijn array wil hebben. Voor elk land maak ik een object aan en ga ik vervolgens loopen over de opgehaalde data.features. In deze loop kijk ik of het huidige geloopte data.feature overeenkomt met het land uit de array, wanneer dit het geval is wordt er +1 gedaan om de amount en kan ik dus bij gaan houden hoe vaak een land voorkomt.
 
 Wanneer ik de data verwerkt heb push ik het vervolgens in een array en return ik die zodat ik deze in mijn export kan gaan gebruiken als return waarde.
-```
+```javascript
 function processData(data) {
     const everyCountry = [...new Set(data.features.map(feature =>
         feature.properties.country
