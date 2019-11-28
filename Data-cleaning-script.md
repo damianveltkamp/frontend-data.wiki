@@ -60,7 +60,8 @@ function convertToFeatureObject(item) {
         type: 'Feature',
         properties: {
             // Add extra properties to the feature here i.e. Popups
-            country: item.landLabel.value
+            country: item.landName.value,
+            weapontype: filterWeaponTypes(item)
         },
         geometry: {
             type: 'Point',
@@ -84,7 +85,7 @@ function pushFeatures(item) {
 
 ## Wapen categorieën opbouwen
 In deze functie check ik voor elk opgehaalde data entry of de weapontype string een bepaald stukje tekst heeft, en aan de hand van dat stukje tekst in de string schrijf ik de weapontype string om naar een wapen categorie die ik als overkoepelende categorie heb verzonnen.
-```
+```javascript
 function filterWeaponTypes(item) {
     let string = item.wapenType.value.toLowerCase().trim()
 
