@@ -182,26 +182,26 @@ function mouseleaveHandler() {
 #### mouseclickHandler
 ```
 function mouseclickHandler(item) {
-        removeTooltip()
-        data.forEach((d) => {
-            (d.featureObj.flag == true && this.dataset.country != d.featureObj.country) ? d.featureObj.flag = false :
-                (d.featureObj.flag == true && this.dataset.country == d.country) ? d.featureObj.flag = true : ''
-        })
-        if(item.featureObj.flag == false) {
-            d3.select(this).classed('clicked',true)
-            const div = d3.select('#view-container').append('div')
-            div
-                .attr('class', 'country-tooltip')
-            constructTooltipHeader(item,div)
-            constructTooltipParagraph(item,div)
-            constructWeaponChart(item,div)
-            constructWeaponList(item,div)
-            setTimeout(function(){ div.classed('loaded',true) }, 100);
-            item.featureObj.flag = true
-        } else {
-            d3.select(this).classed('clicked', false)
-            d3.select('.country-tooltip').remove().exit()
-            item.featureObj.flag = false
-        }
+    removeTooltip()
+    data.forEach((d) => {
+        (d.featureObj.flag == true && this.dataset.country != d.featureObj.country) ? d.featureObj.flag = false :
+            (d.featureObj.flag == true && this.dataset.country == d.country) ? d.featureObj.flag = true : ''
+    })
+    if(item.featureObj.flag == false) {
+        d3.select(this).classed('clicked',true)
+        const div = d3.select('#view-container').append('div')
+        div
+            .attr('class', 'country-tooltip')
+        constructTooltipHeader(item,div)
+        constructTooltipParagraph(item,div)
+        constructWeaponChart(item,div)
+        constructWeaponList(item,div)
+        setTimeout(function(){ div.classed('loaded',true) }, 100);
+        item.featureObj.flag = true
+    } else {
+        d3.select(this).classed('clicked', false)
+        d3.select('.country-tooltip').remove().exit()
+        item.featureObj.flag = false
     }
+}
 ```
