@@ -99,3 +99,31 @@ data.forEach(country => {
             plotBubbles(svg,country,projection)
         })
 ```
+
+```
+function plotBubbles(svg, data, projection) {
+            path.projection(projection)
+            var radius = d3.scaleLinear()
+                .domain([0, 10000])
+                .range([10, 50]);
+
+            svg
+                .selectAll('circles')
+                .data([data])
+                .enter()
+                .append('circle')
+                .attr('class', 'country-circle')
+                .attr('data-country', (d) => {
+                    return d.featureObj.country
+                })
+                .classed('clicked', (d) => {
+                    return d.featureObj.flag == true ? true : false
+                })
+                .attr('cx', (d) => { return projection(d.featureObj.coordinates)[0] })
+                .attr('cy', (d) => { return projection(d.featureObj.coordinates)[1]; })
+                .attr('r', (d) => { return radius(d.featureObj.amount); })
+                .on('mouseover', mouseoverHandler)
+                .on('mouseleave', mouseleaveHandler)
+                .on('click', mouseclickHandler)
+        }
+```
