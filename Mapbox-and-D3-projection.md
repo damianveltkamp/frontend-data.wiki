@@ -3,7 +3,7 @@ Met het voorbeeld van [Ian Johnson](http://bl.ocks.org/enjalot/0d87f32a1ccb9a720
 ## initialiseren van een Mapbox
 Voordat ik aan de slag kan met het initialiseren van een Mapbox kaart moet ik een api-key bemachtigen, dit doe ik door een account te registreren op hun website. 
 
-Vervolgens kan ik de map gaan initialiseren en kan ik properties eraan mee geven. In de properties geef ik aan dat de map het id map moet krijgen, in de properties geef ik dat aan door container mee te geven. Ook geef ik het focus punt, een zoom-level en een kaart stijl mee.
+Vervolgens kan ik de map gaan initialiseren en kan ik properties eraan mee geven. In de properties geef ik aan dat de map het id map moet krijgen, in de properties geef ik dat aan door container mee te geven. Ook geef ik het focus punt, een zoom-level en een kaart stijl die ik in [Mapbox studio](https://studio.mapbox.com/) gemaakt heb.
 ```
 mapboxgl.accessToken = 'pk.eyJ1IjoiZGFtaWFudmVsdGthbXAiLCJhIjoiY2szNGdvcTA1MG0zYzNibnlyNW1nZWZreSJ9.fUYUVFTp1_PjhZ6HkC0SDQ'
 const mapBox = new mapboxgl.Map({
@@ -12,4 +12,8 @@ const mapBox = new mapboxgl.Map({
     center: [0,40],
     zoom: 1.8
 })
+```
+```
+mapBox.dragRotate.disable();
+mapBox.touchZoomRotate.disableRotation();
 ```
