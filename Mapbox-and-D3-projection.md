@@ -129,7 +129,7 @@ svg
 ```
 
 ### Update
-Wanneer de gebruiker interacteert met de mapbox view moeten de circles geupdate worden. Om te zien of de view aangepast is zeg ik dat op de map gekeken moet worden of er een viewreset of viewmove plaats vind. Wanneer dit het geval is roept hij de update functie aan. 
+Wanneer de gebruiker interacteert met de mapbox view moeten de "Bubbles" geupdate worden. Om te zien of de view aangepast is zeg ik dat op de map gekeken moet worden of er een viewreset of viewmove plaats vind. Wanneer dit het geval is roept hij de update functie aan. 
 ```
 map.on('viewreset', function() {
     update()
@@ -138,4 +138,24 @@ map.on('move', function() {
     update()
 })
 render()
+```
+Omdat de view van de kaart aangepast is begin ik met het opnieuw berekenen van de D3 projectie door gebruik te maken van de getD3 functie. En vervolgens koppel ik de nieuwe projection weer aan de path.projection. Nu de projectie weer klopt ga ik beginnen met het aanroepen van de updateBubles functie voor elk item in mijn variable data. Vervolgens selecteer ik elke circle en ga kijken welke circle bij het huidige geloopte datapunt hoort. Dit doe ik dus door te kijken of het data attribuut country overeenkomt met country name uit mijn data item. Wanneer hij de juiste circle tegenkomt past hij de cx en cy waarde aan zodat de circle weer goed op de projectie wordt vertoond.
+```
+function update() {
+    data.forEach(country => {
+        updateBubles(svg,country,projection)
+    })
+    function updateBubles(svg, data, projection) {
+        projection = getD3(map);
+        path.projection(projection)
+        const selection = d3.selectAll('.country-circle')
+        selection._groups[0].forEach(circle => {
+            (data.featureObj.country == circle.dataset.country) &&
+                d3.select(circle)
+                    .data([data])
+                    .attr('cx', (d) => { return projection(d.featureObj.coordinates)[0] })
+                    .attr('cy', (d) => { return projection(d.featureObj.coordinates)[1] })
+        })
+    }
+}
 ```
