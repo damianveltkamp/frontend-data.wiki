@@ -15,9 +15,15 @@ Deze functie gaat kijkt of er html elementen in de selectie zijn die niet een ko
 
 ## .attr
 Met deze functie kan je een atribuut en een waarde toevoegen aan een html element, je kan dus bijvoorbeeld met de .attr functie een class met als value "country-circle" mee geven.
+```javascript
+.attr('class', 'country-circle')
+```
 
 ## .style
-Met deze functie kan je een bepaalde stijl met een waarde meegeven aan een html element, hier kan je dus bijvoorbeeld een fill met als waarde #000 aan een element toevoegen.
+Met deze functie kan je een bepaalde stijl met een waarde meegeven aan een html element, hier kan je dus bijvoorbeeld een font-size aanpassen.
+```javascript
+.style('font-size', 17)
+```
 
 ## .classed
 Met deze functie kan je een class toevoegen of verwijderen aan de class list van een html element. Om een class te verwijderen doe je het volgende
