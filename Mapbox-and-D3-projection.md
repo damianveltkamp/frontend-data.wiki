@@ -40,7 +40,11 @@ In de formule worden 2 math functies gebruikt namelijk Math.PI en Math.pow
 Hiermee krijg je de waarde van PI terug
 
 #### Math.pow
-Met math pow kan je herhaalbare vermenigvuldigingen van dezelfde "Basis" waarde berekenen. Denk bijvoorbeeld aan 3*3*3*3 = 3⁴ en de uitkomst van deze berekening is dan 27. 
+Met math pow kan je herhaalbare vermenigvuldigingen van dezelfde "Basis" waarde berekenen. Denk bijvoorbeeld aan
+```
+ 3*3*3*3 = 3⁴
+``` 
+en de uitkomst van deze berekening is dan 243. 
 
 ```
 function getD3(mapBox) {
