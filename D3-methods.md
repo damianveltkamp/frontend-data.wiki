@@ -35,3 +35,6 @@ Om een class toe te voegen doe je het volgende
 .classed('donkey',true)
 ```
 
+## .text
+Deze functie voegt een text toe aan het geselecteerde html element. Hiermee kan je dus bijvoorbeeld wanneer je een h2 geappend hebt aan de dom de tekst waarde van de h2 instellen.
+
