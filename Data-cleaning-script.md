@@ -82,7 +82,7 @@ function pushFeatures(item) {
 }
 ```
 
-## Landen samenvoegen en entries tellen
+## Landen en wapens samenvoegen en entries tellen
 Wat ik nu nog moest doen is de landen in een set toevoegen, dit doe ik omdat ik elk land 1x in mijn array wil hebben. Voor elk land maak ik een wapen en feature object aan en ga ik vervolgens loopen door de unieke landen array. In deze loop ga ik vervolgens over mijn opgehaalde data heen loopen en ga ik in die loop kijken of het land overeenkomt met het land die ik behandel uit de unieke landen array. Wanneer dit het geval is check ik of in mijn aangemaakte featureObj het land al voor komt, wanneer dit niet het geval is geeft hij het land, coordinaten, flag en een amount mee aan het object. Als ik wel in het featureObj dat land tegenkom telt hij bij amount 1 op. Hetzelfde trucje doe ik voor het weaponObj.
 
 In deze loop ga ik checken of het land uit de data overeenkomt met het huidige geloopte land uit de set. Wanneer dit het geval is ga ik kijken of ik voor dat land al een wapen object heb aangemaakt voor het wapentype die ik nu in de loop behandel. Als dit het geval is tel ik bij de amount 1 op. Het zelfde doe ik voor het feature object.
