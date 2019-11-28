@@ -180,6 +180,10 @@ function mouseleaveHandler() {
 ```
 
 #### mouseclickHandler
+Nu moet ik gaan fixen dat er een tooltip vertoond wordt wanneer er op een circle geklikt wordt. Ook moet de fill van de geklikte circle aangepast worden. Ik begin met het kijken of er al een tooltip geopend is, wanneer dit het geval is wordt de tooltip uit de dom verwijdert.
+
+##### flagen van circles die geklikt zijn
+Om bij te kunnen houden welke circles geklikt zijn wanneer de view wordt geupdate heb ik aan mijn data een property flag mee gegeven. Wanneer een gebruiker op een circle klikt wordt voor dat land de flag property op true gezet. Bij het uitvoeren van de mouselickHandler ga ik dus eerst kijken of er een item geflagd is en of dat item overeenkomt met het zojuist aangeklikte land, wanneer dit niet het geval is wordt er voor die items de property flag op false gezet. Wanneer hij een item tegenkomt waarvan de flag op true staat en het zojuist aangeklikte land hetzelfde land is blijft de flag op true staan.
 ```
 function mouseclickHandler(item) {
     removeTooltip()
