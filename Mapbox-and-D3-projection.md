@@ -88,9 +88,6 @@ async function init(mapBox) {
 }
 ```
 
-### renderD3 functie
-In de renderD3 functie heb ik 2 functies verwerkt.
-
 ### Render
 Render wordt 1 keer aangeroepen, deze functie plaatst dus de inital "Bubbles" op de kaart.
 Om te beginnen zeg ik dat ik voor elk land in data de functie plotBubbles wil aanroepen. Deze functie heeft de svg, country en de d3 projectie nodig.
@@ -129,4 +126,16 @@ svg
     .on('mouseover', mouseoverHandler)
     .on('mouseleave', mouseleaveHandler)
     .on('click', mouseclickHandler)
+```
+
+### Update
+Wanneer de gebruiker interacteert met de mapbox view moeten de circles geupdate worden. Om te zien of de view aangepast is zeg ik dat op de map gekeken moet worden of er een viewreset of viewmove plaats vind. Wanneer dit het geval is roept hij de update functie aan. 
+```
+map.on('viewreset', function() {
+    update()
+})
+map.on('move', function() {
+    update()
+})
+render()
 ```
