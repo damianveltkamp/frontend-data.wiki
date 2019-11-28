@@ -100,6 +100,7 @@ data.forEach(country => {
         })
 ```
 
+In de plotBubbles functie begin ik met het toewijzen van de projectie aan path.projection, vervolgens stel ik een radius in die ik later ga gebruiken om de grote van de "Bubbles" te bepalen. In de radius geef ik aan dat er gerekend moet worden voor 10000 waardes en dat de grote moet schalen tussen 10 en 50 pixels.
 ```
 function plotBubbles(svg, data, projection) {
             path.projection(projection)
