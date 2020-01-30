@@ -1,0 +1,1 @@
+Bij de eerste beoordeling bleek dat ik niet een ver genoeg update script voor mijn d3 had geschreven, ik had namelijk alleen wanneer er met de mapbox kaart gesleept werd een locatie voor de bolletjes aangepast maar dit was niet een update script voor waneer er met de data geïnteracteerd wordt.
