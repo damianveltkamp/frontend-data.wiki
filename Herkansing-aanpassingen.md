@@ -69,7 +69,7 @@ De max en min parameters gebruik ik om de hoogste en de laagste amount's te vind
 Vervolgens selecteer ik alle paden in de group en bind ik de nieuwe data. Ik pad de arc aan voor de slices en geef ze een andere kleur. Wanneer er meer data punten in de nieuwe data array zitten dan dat er paden zijn append ik voor die data punten extra paden.
 
 Wanneer er te veel paden zijn voor de data punten verwijder ik de overgebleven met de functies .exit .remove
-```
+```javascript
     piechartSvg
         .selectAll('path')
         .data(data_ready)
