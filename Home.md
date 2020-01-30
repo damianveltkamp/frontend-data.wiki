@@ -4,4 +4,4 @@
 * [Herkansing aanpassingen](https://github.com/damian1997/frontend-data/wiki/D3-methods)
 
 ## Data patterns
-* [Data cleaning script](https://github.com/damian1997/frontend-data/wiki/Data-cleaning-script)
+* [Data cleaning script](https://github.com/damian1997/frontend-data/wiki/Herkansing-aanpassingen)
