@@ -45,3 +45,21 @@ Ik ben begonnen door eerst onder het overkoepelende wapen categorie de individue
             }
         ]
 ```
+
+## Update script
+Door te klikken op een slice wordt de updatePie functie uitgevoerd, deze functie gebruikt de volgende parameters.
+```
+const piechartSvg = d3.select('g')
+    const pie = d3.pie()
+        .value(function(d) { return d.value.amount })
+    const data_ready = pie(d3.entries(item.data.value.weaponnames))
+    const arcGenerator = d3.arc()
+        .innerRadius(0)
+        .outerRadius(pieSettings.radius)
+    const max = item.data.value.weaponnames.reduce(function(current, previous) {
+        return {amount: Math.max(current.amount, previous.amount)}
+    })
+    const min = item.data.value.weaponnames.reduce(function(current, previous) {
+        return {amount: Math.min(current.amount, previous.amount)}
+    })
+```
